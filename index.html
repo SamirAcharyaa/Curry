@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>大阪木津市場 天はな — Menu Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;600;700&family=Noto+Sans+JP:wght@300;400;700&family=Noto+Sans:wght@300;400;700&family=Noto+Sans+KR:wght@300;400;700&family=Noto+Sans+SC:wght@300;400;700&family=Playfair+Display:ital,wght@0,700;1,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1c1208;--paper:#faf5e9;--warm:#f2e8d0;
+  --gold:#9a6f00;--gold2:#c49a00;--red:#8b1a1a;
+  --smoke:#7a6a55;--border:#d6c9a8;--white:#fffdf5;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--paper);color:var(--ink);font-family:'Noto Sans JP','Shippori Mincho',serif;overflow-x:hidden;}
+body.lang-en{font-family:'Noto Sans',serif;}
+body.lang-ko{font-family:'Noto Sans KR',serif;}
+body.lang-zh{font-family:'Noto Sans SC',serif;}
+
+/* texture */
+body::before{content:'';position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.032'/%3E%3C/svg%3E");
+  pointer-events:none;z-index:0;}
+
+/* LANG BAR */
+.lang-bar{position:fixed;top:0;left:0;right:0;z-index:200;
+  display:flex;justify-content:flex-end;padding:10px 20px;gap:6px;
+  background:rgba(250,245,233,0.93);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--border);}
+.lang-btn{background:none;border:1px solid var(--border);color:var(--smoke);
+  font-size:11px;letter-spacing:.1em;padding:4px 12px;cursor:pointer;
+  font-family:inherit;transition:all .2s;}
+.lang-btn:hover,.lang-btn.active{background:var(--gold);border-color:var(--gold);color:#fff;}
+
+/* HERO */
+.hero{position:relative;min-height:100vh;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;text-align:center;
+  padding:90px 24px 70px;overflow:hidden;}
+
+.hero-bg{position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse 60% 50% at 50% 60%,rgba(200,160,60,.06),transparent);}
+
+/* animated steam lines */
+.steam{position:absolute;bottom:0;left:0;right:0;height:260px;pointer-events:none;}
+.sl{position:absolute;bottom:0;width:1px;
+  background:linear-gradient(to top,rgba(154,111,0,.22),transparent);
+  border-radius:2px;animation:sr 4s ease-in-out infinite;}
+.sl:nth-child(1){left:12%;height:130px;animation-delay:0s;}
+.sl:nth-child(2){left:27%;height:180px;animation-delay:.8s;}
+.sl:nth-child(3){left:45%;height:150px;animation-delay:1.6s;}
+.sl:nth-child(4){left:62%;height:110px;animation-delay:.4s;}
+.sl:nth-child(5){left:78%;height:160px;animation-delay:1.2s;}
+.sl:nth-child(6){left:90%;height:90px;animation-delay:2s;}
+@keyframes sr{0%{transform:scaleY(0);opacity:0;}40%{opacity:1;}100%{transform:scaleY(1) translateY(-20px);opacity:0;}}
+
+/* concentric circles */
+.circles{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;}
+.circle{position:absolute;border-radius:50%;border:1px solid rgba(154,111,0,.09);transform:translate(-50%,-50%);}
+.circle:nth-child(1){width:440px;height:440px;}
+.circle:nth-child(2){width:560px;height:560px;border-color:rgba(154,111,0,.05);}
+.circle:nth-child(3){width:680px;height:680px;border-color:rgba(154,111,0,.03);}
+
+.hero-icon{font-size:48px;margin-bottom:18px;opacity:0;animation:fu .8s .1s forwards;
+  filter:drop-shadow(0 3px 10px rgba(154,111,0,.25));}
+.hero-ja{font-family:'Shippori Mincho',serif;font-size:clamp(12px,2.2vw,16px);
+  letter-spacing:.55em;color:var(--smoke);margin-bottom:12px;
+  opacity:0;animation:fu .8s .3s forwards;}
+.hero-name{font-family:'Shippori Mincho',serif;font-size:clamp(52px,10vw,110px);
+  font-weight:700;line-height:.92;letter-spacing:.06em;
+  opacity:0;animation:fu .8s .5s forwards;}
+.hero-name em{display:block;font-family:'Playfair Display',serif;font-style:italic;
+  font-size:.36em;color:var(--gold);letter-spacing:.22em;margin-top:10px;font-weight:500;}
+.hero-rule{display:flex;align-items:center;gap:14px;margin:28px auto;
+  width:min(280px,78%);opacity:0;animation:fu .8s .7s forwards;}
+.hero-rule::before,.hero-rule::after{content:'';flex:1;height:1px;}
+.hero-rule::before{background:linear-gradient(90deg,transparent,var(--border));}
+.hero-rule::after{background:linear-gradient(90deg,var(--border),transparent);}
+.hero-rule span{font-size:16px;color:var(--gold);}
+.hero-tag{font-size:clamp(13px,1.8vw,15px);letter-spacing:.13em;color:var(--smoke);
+  line-height:2;max-width:440px;opacity:0;animation:fu .8s .9s forwards;}
+.hero-chips{margin-top:30px;display:flex;gap:24px;flex-wrap:wrap;justify-content:center;
+  opacity:0;animation:fu .8s 1.1s forwards;}
+.chip{text-align:center;}
+.chip-l{font-size:9px;letter-spacing:.28em;text-transform:uppercase;color:var(--smoke);margin-bottom:4px;}
+.chip-v{font-family:'Shippori Mincho',serif;font-size:15px;font-weight:600;color:var(--gold);}
+.scroll-cue{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+  font-size:9px;letter-spacing:.32em;color:var(--smoke);animation:bob 2.8s ease-in-out infinite;}
+.scroll-cue::after{content:'';width:1px;height:34px;
+  background:linear-gradient(to bottom,var(--gold),transparent);}
+@keyframes bob{0%,100%{transform:translateX(-50%) translateY(0);}50%{transform:translateX(-50%) translateY(8px);}}
+@keyframes fu{from{opacity:0;transform:translateY(22px);}to{opacity:1;transform:translateY(0);}}
+
+/* SECTION */
+.sec{padding:76px 24px;position:relative;}
+.sec-in{max-width:860px;margin:0 auto;}
+.sec-lbl{font-size:9px;letter-spacing:.42em;text-transform:uppercase;color:var(--gold);margin-bottom:10px;}
+.sec-ttl{font-family:'Shippori Mincho',serif;font-size:clamp(28px,5vw,50px);
+  font-weight:700;letter-spacing:.05em;line-height:1.1;margin-bottom:38px;}
+.sec-ttl small{display:block;font-size:.36em;font-weight:400;color:var(--smoke);letter-spacing:.22em;margin-top:7px;}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s;}
+.rv.on{opacity:1;transform:translateY(0);}
+
+/* MENU SECTION */
+.menu-sec{background:var(--white);border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+.tabs{display:flex;border-bottom:2px solid var(--border);margin-bottom:38px;overflow-x:auto;scrollbar-width:none;}
+.tabs::-webkit-scrollbar{display:none;}
+.tb{background:none;border:none;padding:13px 22px;font-family:inherit;font-size:11px;
+  letter-spacing:.18em;text-transform:uppercase;color:var(--smoke);cursor:pointer;
+  white-space:nowrap;border-bottom:3px solid transparent;margin-bottom:-2px;transition:all .2s;}
+.tb:hover{color:var(--ink);}
+.tb.on{color:var(--gold);border-bottom-color:var(--gold);}
+.tp{display:none;}
+.tp.on{display:block;}
+
+.mi{display:grid;grid-template-columns:1fr auto;align-items:start;gap:14px;
+  padding:22px 0 22px 16px;border-bottom:1px solid var(--border);position:relative;transition:padding-left .25s;}
+.mi:last-child{border-bottom:none;}
+.mi:hover{padding-left:22px;}
+.mi-bar{position:absolute;left:0;top:28px;width:3px;height:18px;
+  background:var(--gold);opacity:0;transition:opacity .2s;}
+.mi:hover .mi-bar{opacity:1;}
+.mi-name{font-family:'Shippori Mincho',serif;font-size:16px;font-weight:700;
+  margin-bottom:4px;letter-spacing:.04em;}
+.mi-sub{font-size:10px;color:var(--smoke);letter-spacing:.1em;margin-bottom:6px;}
+.mi-desc{font-size:12px;color:var(--smoke);line-height:1.85;letter-spacing:.03em;}
+.mi-tags{display:flex;gap:5px;margin-top:8px;flex-wrap:wrap;}
+.tag{font-size:9px;letter-spacing:.12em;text-transform:uppercase;padding:2px 8px;border:1px solid;}
+.t-rec{border-color:var(--gold);color:var(--gold);}
+.t-lim{border-color:var(--red);color:var(--red);}
+.t-add{border-color:#5a7a5a;color:#5a7a5a;}
+.mi-price{font-family:'Shippori Mincho',serif;font-size:21px;font-weight:700;
+  color:var(--gold);white-space:nowrap;text-align:right;}
+.mi-price small{display:block;font-size:10px;color:var(--smoke);font-weight:400;letter-spacing:.05em;}
+.menu-note{font-size:11px;color:var(--smoke);margin-top:18px;letter-spacing:.04em;line-height:1.8;padding-left:4px;}
+
+/* HOW TO EAT */
+.ht-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+  gap:1px;background:var(--border);border:1px solid var(--border);margin-top:38px;}
+.ht-card{background:var(--white);padding:28px 20px;position:relative;transition:background .25s;}
+.ht-card:hover{background:var(--warm);}
+.ht-num{font-family:'Playfair Display',serif;font-size:58px;line-height:1;
+  color:rgba(154,111,0,.09);position:absolute;top:10px;right:12px;font-weight:700;}
+.ht-icon{font-size:26px;margin-bottom:13px;display:block;}
+.ht-ttl{font-family:'Shippori Mincho',serif;font-size:15px;font-weight:700;
+  color:var(--gold);margin-bottom:8px;letter-spacing:.06em;}
+.ht-desc{font-size:12px;color:var(--smoke);line-height:1.9;}
+
+/* CONDIMENTS */
+.cond-sec{background:var(--warm);border-top:1px solid var(--border);}
+.cond-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));
+  gap:12px;margin-top:38px;}
+.cc{background:var(--white);border:1px solid var(--border);padding:22px 14px;
+  text-align:center;transition:all .25s;}
+.cc:hover{border-color:var(--gold);transform:translateY(-3px);
+  box-shadow:0 8px 22px rgba(154,111,0,.1);}
+.cc-ej{font-size:30px;display:block;margin-bottom:10px;}
+.cc-nm{font-family:'Shippori Mincho',serif;font-size:14px;font-weight:700;
+  margin-bottom:6px;letter-spacing:.06em;}
+.cc-tip{font-size:11px;color:var(--smoke);line-height:1.8;}
+
+/* QR */
+.qr-box{border:1px solid var(--border);padding:44px 32px;text-align:center;
+  position:relative;background:var(--white);margin-top:38px;}
+.qr-box::before,.qr-box::after{content:'';position:absolute;
+  width:18px;height:18px;border-color:var(--gold);border-style:solid;}
+.qr-box::before{top:-1px;left:-1px;border-width:2px 0 0 2px;}
+.qr-box::after{bottom:-1px;right:-1px;border-width:0 2px 2px 0;}
+.qr-ph{width:130px;height:130px;margin:0 auto 22px;border:2px dashed var(--border);
+  display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;color:var(--smoke);}
+.qr-ph svg{width:44px;height:44px;fill:var(--border);}
+.qr-ph span{font-size:9px;letter-spacing:.14em;}
+.qr-ttl{font-family:'Shippori Mincho',serif;font-size:20px;font-weight:700;margin-bottom:8px;}
+.qr-desc{font-size:12px;color:var(--smoke);line-height:1.9;max-width:300px;margin:0 auto;}
+.qr-note{margin-top:18px;font-size:10px;color:var(--gold);letter-spacing:.12em;}
+
+/* INFO */
+.info-sec{background:var(--ink);color:var(--paper);}
+.info-sec .sec-lbl{color:var(--gold2);}
+.info-sec .sec-ttl{color:var(--paper);}
+.info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:30px;}
+.ib-l{font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold2);margin-bottom:8px;}
+.ib-v{font-family:'Shippori Mincho',serif;font-size:14px;line-height:2;color:rgba(250,245,233,.85);}
+.ib-v a{color:var(--gold2);text-decoration:none;}
+.ib-v a:hover{text-decoration:underline;}
+.rule{width:40px;height:1px;background:var(--gold);margin:30px 0;}
+.sns-row{display:flex;gap:12px;flex-wrap:wrap;}
+.sns-a{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;
+  border:1px solid rgba(250,245,233,.18);color:rgba(250,245,233,.65);
+  font-size:12px;letter-spacing:.1em;text-decoration:none;transition:all .2s;}
+.sns-a:hover{border-color:var(--gold2);color:var(--gold2);}
+
+/* ALLERGY */
+.allergy-box{border:1px solid rgba(250,245,233,.15);padding:28px;position:relative;margin-top:30px;}
+.allergy-box::before{content:'⚠';position:absolute;top:-14px;left:18px;
+  background:var(--ink);padding:0 8px;color:var(--red);font-size:18px;}
+.ab-title{font-size:13px;font-weight:700;letter-spacing:.06em;margin-bottom:6px;}
+.ab-desc{font-size:12px;color:rgba(250,245,233,.6);line-height:1.9;}
+.ab-badges{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px;}
+.ab{font-size:10px;letter-spacing:.1em;padding:3px 10px;
+  border:1px solid rgba(250,245,233,.2);color:rgba(250,245,233,.55);}
+
+/* FOOTER */
+footer{background:var(--ink);border-top:1px solid rgba(250,245,233,.08);
+  padding:24px;text-align:center;}
+footer p{font-size:10px;color:rgba(250,245,233,.28);letter-spacing:.1em;}
+
+@media(max-width:600px){
+  .ht-grid{grid-template-columns:1fr 1fr;}
+  .cond-grid{grid-template-columns:repeat(2,1fr);}
+  .info-grid{grid-template-columns:1fr;}
+  .hero-chips{gap:16px;}
+}
+</style>
+</head>
+<body class="lang-ja">
+
+<!-- LANG -->
+<nav class="lang-bar">
+  <button class="lang-btn on" onclick="setLang('ja')">日本語</button>
+  <button class="lang-btn" onclick="setLang('en')">EN</button>
+  <button class="lang-btn" onclick="setLang('ko')">한국어</button>
+  <button class="lang-btn" onclick="setLang('zh')">中文</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="circles"><div class="circle"></div><div class="circle"></div><div class="circle"></div></div>
+  <div class="steam"><div class="sl"></div><div class="sl"></div><div class="sl"></div><div class="sl"></div><div class="sl"></div><div class="sl"></div></div>
+
+  <div class="hero-icon">🍤</div>
+  <p class="hero-ja" data-i18n="hero.sub">大阪木津市場直送 — 揚げたての幸せ</p>
+  <h1 class="hero-name">天はな<em data-i18n="hero.en">TENHANA</em></h1>
+  <div class="hero-rule"><span>✦</span></div>
+  <p class="hero-tag" data-i18n="hero.tag">大阪木津市場から毎日直送された新鮮な食材を<br>目の前で揚げる、一口サイズの天ぷらをどうぞ</p>
+  <div class="hero-chips">
+    <div class="chip"><div class="chip-l" data-i18n="c.hours">営業時間</div><div class="chip-v">6:00 – 13:00</div></div>
+    <div class="chip"><div class="chip-l" data-i18n="c.lo">ラストオーダー</div><div class="chip-v">12:30</div></div>
+    <div class="chip"><div class="chip-l" data-i18n="c.closed">定休日</div><div class="chip-v" data-i18n="c.closed.v">日・水・市場休業日</div></div>
+  </div>
+  <div class="scroll-cue" data-i18n="scroll">SCROLL</div>
+</section>
+
+<!-- MENU -->
+<section class="sec menu-sec">
+<div class="sec-in">
+  <p class="sec-lbl rv" data-i18n="m.lbl">MENU</p>
+  <h2 class="sec-ttl rv" data-i18n="m.ttl">メニュー<small>大阪木津市場本店</small></h2>
+
+  <div class="tabs rv">
+    <button class="tb on" onclick="tab('don')" data-i18n="t.don">天丼セット</button>
+    <button class="tb" onclick="tab('tei')" data-i18n="t.tei">定食</button>
+    <button class="tb" onclick="tab('add')" data-i18n="t.add">追加・単品</button>
+  </div>
+
+  <!-- 天丼 -->
+  <div class="tp on" id="tp-don">
+    <div class="mi rv">
+      <div class="mi-bar"></div>
+      <div>
+        <div class="mi-name" data-i18n="d1.n">特選天はな海鮮丼セット</div>
+        <div class="mi-sub" data-i18n="d1.s">本店限定</div>
+        <div class="mi-desc" data-i18n="d1.d">大海老天2本が主役！魚介・野菜の天ぷら＋ボタンエビなど新鮮な刺身がたっぷり。手作り豆腐・釜揚げしらす付き。</div>
+        <div class="mi-tags">
+          <span class="tag t-lim" data-i18n="tg.lim">本店限定</span>
+          <span class="tag t-rec" data-i18n="tg.rec">おすすめ</span>
+        </div>
+      </div>
+      <div class="mi-price">¥2,480</div>
+    </div>
+
+    <div class="mi rv">
+      <div class="mi-bar"></div>
+      <div>
+        <div class="mi-name" data-i18n="d2.n">大海老天丼セット（天ぷら9点）</div>
+        <div class="mi-desc" data-i18n="d2.d">大海老天2尾・舞茸・さつまいも・かぼちゃ・なす・玉ねぎ・ピーマン・こんにゃく。手作り豆腐・釜揚げしらす付き。</div>
+        <div class="mi-tags">
+          <span class="tag t-rec" data-i18n="tg.rec">おすすめ</span>
+          <span class="tag t-add" data-i18n="tg.add">刺身追加+¥500可</span>
+        </div>
+      </div>
+      <div class="mi-price">¥1,380<small data-i18n="d2.p2">刺身付 ¥1,880</small></div>
+    </div>
+
+    <div class="mi rv">
+      <div class="mi-bar"></div>
+      <div>
+        <div class="mi-name" data-i18n="d3.n">幸おとこ丼セット</div>
+        <div class="mi-desc" data-i18n="d3.d">ボリュームたっぷりの男前天丼。手作り豆腐・釜揚げしらす付き。</div>
+        <div class="mi-tags"><span class="tag t-add" data-i18n="tg.add">刺身追加+¥500可</span></div>
+      </div>
+      <div class="mi-price">¥1,180</div>
+    </div>
+
+    <div class="mi rv">
+      <div class="mi-bar"></div>
+      <div>
+        <div class="mi-name" data-i18n="d4.n">幸むすめセット（天ぷら10点）</div>
+        <div class="mi-desc" data-i18n="d4.d">少量多品目で色々な味が楽しめる女性に人気のセット。手作り豆腐・釜揚げしらす付き。</div>
+        <div class="mi-tags">
+          <span class="tag t-rec" data-i18n="tg.rec">おすすめ</span>
+          <span class="tag t-add" data-i18n="tg.add">刺身追加+¥500可</span>
+        </div>
+      </div>
+      <div class="mi-price">¥980<small data-i18n="d4.p2">刺身付 ¥1,480</small></div>
+    </div>
+
+    <p class="menu-note" data-i18n="don.note">※ すべてのセットに手作り豆腐・釜揚げしらすが付きます。刺身の盛り合わせは+¥500で追加可能です。</p>
+  </div>
+
+  <!-- 定食 -->
+  <div class="tp" id="tp-tei">
+    <div class="mi rv">
+      <div class="mi-bar"></div>
+      <div>
+        <div class="mi-name" data-i18n="t1.n">天ぷら定食</div>
+        <div class="mi-desc" data-i18n="t1.d">旬の食材を使った天ぷらの定食。ご飯・みそ汁・小鉢付き。季節によって天ぷらの内容が変わります。</div>
+        <div class="mi-tags"><span class="tag t-rec" data-i18n="tg.rec">おすすめ</span></div>
+      </div>
+      <div class="mi-price" data-i18n="t1.p">要確認</div>
+    </div>
+    <div class="mi rv">
+      <div class="mi-bar"></div>
+      <div>
+        <div class="mi-name" data-i18n="t2.n">海鮮天ぷら定食</div>
+        <div class="mi-desc" data-i18n="t2.d">木津市場直送の新鮮な海鮮を使った天ぷら定食。ご飯・みそ汁・小鉢付き。</div>
+      </div>
+      <div class="mi-price" data-i18n="t2.p">要確認</div>
+    </div>
+    <p class="menu-note" data-i18n="tei.note">※ 定食の詳細・価格は店頭またはスタッフへお問い合わせください。季節によって内容が変わります。</p>
+  </div>
+
+  <!-- 単品 -->
+  <div class="tp" id="tp-add">
+    <div class="mi rv">
+      <div class="mi-bar"></div>
+      <div>
+        <div class="mi-name" data-i18n="a1.n">刺身盛り合わせ（追加）</div>
+        <div class="mi-desc" data-i18n="a1.d">サーモン・まぐろ・かんぱちなど木津市場直送の新鮮な刺身。どのセットにも追加可。</div>
+      </div>
+      <div class="mi-price">+¥500</div>
+    </div>
+    <div class="mi rv">
+      <div class="mi-bar"></div>
+      <div>
+        <div class="mi-name" data-i18n="a2.n">天ぷら単品</div>
+        <div class="mi-desc" data-i18n="a2.d">お好みの天ぷらを単品で追加できます。内容は季節・仕入れにより異なります。スタッフへご確認ください。</div>
+      </div>
+      <div class="mi-price" data-i18n="a2.p">時価</div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- HOW TO EAT -->
+<section class="sec">
+<div class="sec-in">
+  <p class="sec-lbl rv" data-i18n="h.lbl">HOW TO EAT</p>
+  <h2 class="sec-ttl rv" data-i18n="h.ttl">天ぷらの美味しい食べ方<small>How to enjoy TENHANA tempura</small></h2>
+  <div class="ht-grid">
+    <div class="ht-card rv"><div class="ht-num">01</div>
+      <span class="ht-icon">🍤</span>
+      <div class="ht-ttl" data-i18n="h1.t">まずそのままで</div>
+      <p class="ht-desc" data-i18n="h1.d">揚げたて一口目は何もつけずにどうぞ。木津市場直送食材の旨みを最初にそのままお楽しみください。</p>
+    </div>
+    <div class="ht-card rv"><div class="ht-num">02</div>
+      <span class="ht-icon">🫙</span>
+      <div class="ht-ttl" data-i18n="h2.t">天つゆで</div>
+      <p class="ht-desc" data-i18n="h2.d">だし香る天つゆにさっとくぐらせて。大根おろしを合わせると、さっぱりと食べられます。</p>
+    </div>
+    <div class="ht-card rv"><div class="ht-num">03</div>
+      <span class="ht-icon">🧂</span>
+      <div class="ht-ttl" data-i18n="h3.t">塩・レモンで</div>
+      <p class="ht-desc" data-i18n="h3.d">海老・魚介の天ぷらには塩とレモンが相性抜群。素材の甘みがぐっと引き立ちます。</p>
+    </div>
+    <div class="ht-card rv"><div class="ht-num">04</div>
+      <span class="ht-icon">🍱</span>
+      <div class="ht-ttl" data-i18n="h4.t">丼タレで</div>
+      <p class="ht-desc" data-i18n="h4.d">天丼セットのご飯の上にのせてタレをかけると、ご飯との相性も抜群。〆まで美味しくどうぞ。</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- CONDIMENTS -->
+<section class="sec cond-sec">
+<div class="sec-in">
+  <p class="sec-lbl rv" data-i18n="cd.lbl">CONDIMENTS & SEASONING</p>
+  <h2 class="sec-ttl rv" data-i18n="cd.ttl">調味料・薬味ガイド<small>Seasoning Guide</small></h2>
+  <div class="cond-grid">
+    <div class="cc rv"><span class="cc-ej">🫙</span><div class="cc-nm" data-i18n="c1.n">天つゆ</div><p class="cc-tip" data-i18n="c1.t">天ぷらの定番。出汁の旨みが天ぷらの味を引き立てます。大根おろしと一緒にどうぞ。</p></div>
+    <div class="cc rv"><span class="cc-ej">🥬</span><div class="cc-nm" data-i18n="c2.n">大根おろし</div><p class="cc-tip" data-i18n="c2.t">天つゆに添えて。消化を助け、さっぱりと食べさせてくれます。</p></div>
+    <div class="cc rv"><span class="cc-ej">🧂</span><div class="cc-nm" data-i18n="c3.n">塩</div><p class="cc-tip" data-i18n="c3.t">海老・魚・野菜に少量ふるだけで、素材の旨みが際立ちます。</p></div>
+    <div class="cc rv"><span class="cc-ej">🍋</span><div class="cc-nm" data-i18n="c4.n">レモン</div><p class="cc-tip" data-i18n="c4.t">海鮮系の天ぷらに数滴。爽やかな酸味がアクセントに。</p></div>
+    <div class="cc rv"><span class="cc-ej">🟢</span><div class="cc-nm" data-i18n="c5.n">抹茶塩</div><p class="cc-tip" data-i18n="c5.t">野菜の天ぷらとの相性が抜群。ほのかな苦みが甘みを引き立てます。</p></div>
+    <div class="cc rv"><span class="cc-ej">🍵</span><div class="cc-nm" data-i18n="c6.n">お茶</div><p class="cc-tip" data-i18n="c6.t">揚げ物の合間に。口の中をリセットして、次の一品をより美味しく。</p></div>
+  </div>
+</div>
+</section>
+
+<!-- QR -->
+<section class="sec">
+<div class="sec-in">
+  <p class="sec-lbl rv" data-i18n="qr.lbl">QR CODE MENU</p>
+  <h2 class="sec-ttl rv" data-i18n="qr.ttl">デジタルメニュー<small>Scan to view full menu</small></h2>
+  <div class="qr-box rv">
+    <div class="qr-ph">
+      <svg viewBox="0 0 24 24"><path d="M3 3h6v6H3zm2 2v2h2V5zm4-2h6v6h-6zm2 2v2h2V5zM3 11h6v6H3zm2 2v2h2v-2zm12-2h2v2h-2zm-4 0h2v2h-2zm4 4h2v2h-2zm-4 0h2v6h-2zm4 2h-2v2h2zm2 2h-2v2h2z"/></svg>
+      <span data-i18n="qr.soon">COMING SOON</span>
+    </div>
+    <div class="qr-ttl" data-i18n="qr.box.t">デジタルメニュー 準備中</div>
+    <p class="qr-desc" data-i18n="qr.box.d">QRコードメニューは近日公開予定です。現在はスタッフへお声がけいただくか、店頭メニューをご覧ください。</p>
+    <p class="qr-note" data-i18n="qr.note">▸ 本日の仕入れ・メニューはスタッフへ</p>
+  </div>
+</div>
+</section>
+
+<!-- INFO -->
+<section class="sec info-sec">
+<div class="sec-in">
+  <p class="sec-lbl rv" data-i18n="i.lbl">STORE INFO</p>
+  <h2 class="sec-ttl rv" data-i18n="i.ttl">店舗情報<small>大阪木津市場本店</small></h2>
+  <div class="info-grid">
+    <div class="rv"><div class="ib-l" data-i18n="i.addr.l">住所</div>
+      <div class="ib-v" data-i18n="i.addr.v">〒556-0012<br>大阪府大阪市浪速区敷津東2丁目2-8<br>大阪木津地方卸売市場内</div></div>
+    <div class="rv"><div class="ib-l" data-i18n="i.hours.l">営業時間</div>
+      <div class="ib-v">6:00 – 13:00<br><span style="font-size:12px;opacity:.6;" data-i18n="i.lo">LO 12:30</span></div></div>
+    <div class="rv"><div class="ib-l" data-i18n="i.closed.l">定休日</div>
+      <div class="ib-v" data-i18n="i.closed.v">日曜日・水曜日<br>その他木津市場休業日</div></div>
+    <div class="rv"><div class="ib-l" data-i18n="i.tel.l">電話</div>
+      <div class="ib-v"><a href="tel:0665679790">06-6567-9790</a><br>
+        <span style="font-size:12px;opacity:.6;" data-i18n="i.nores">※ 予約不可</span></div></div>
+    <div class="rv"><div class="ib-l" data-i18n="i.pay.l">お支払い</div>
+      <div class="ib-v" data-i18n="i.pay.v">クレジットカード ✓<br>QRコード決済 ✓<br>電子マネー ✓</div></div>
+    <div class="rv"><div class="ib-l" data-i18n="i.acc.l">アクセス</div>
+      <div class="ib-v" data-i18n="i.acc.v">大阪メトロ四つ橋線<br>大国町駅より徒歩3分</div></div>
+  </div>
+
+  <div class="rule rv"></div>
+
+  <div class="sns-row rv">
+    <a class="sns-a" href="https://www.instagram.com/kizuichiba_tenhana/" target="_blank" rel="noopener">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+      @kizuichiba_tenhana
+    </a>
+    <a class="sns-a" href="https://x.com/kizu_tenhana" target="_blank" rel="noopener">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.746l7.73-8.835L1.254 2.25H8.08l4.253 5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+      @kizu_tenhana
+    </a>
+  </div>
+
+  <div class="rule rv"></div>
+
+  <div class="allergy-box rv">
+    <div class="ab-title" data-i18n="al.t">アレルギー情報 / Allergen Info</div>
+    <p class="ab-desc" data-i18n="al.d">アレルギーをお持ちのお客様は、ご注文前にスタッフへお申し付けください。<br>Please inform our staff of any allergies before ordering.</p>
+    <div class="ab-badges">
+      <span class="ab">小麦 Wheat</span><span class="ab">卵 Egg</span>
+      <span class="ab">乳 Dairy</span><span class="ab">甲殻類 Shellfish</span>
+      <span class="ab">魚介 Fish</span><span class="ab">大豆 Soy</span>
+      <span class="ab">ごま Sesame</span>
+    </div>
+  </div>
+</div>
+</section>
+
+<footer>
+  <p>大阪木津市場 天はな 大阪木津市場本店 ｜ 〒556-0012 大阪府大阪市浪速区敷津東2丁目2-8 大阪木津地方卸売市場内</p>
+  <p style="margin-top:6px;">© 株式会社グルメ杵屋レストラン</p>
+</footer>
+
+<script>
+const T={
+ja:{
+  "hero.sub":"大阪木津市場直送 — 揚げたての幸せ","hero.en":"TENHANA",
+  "hero.tag":"大阪木津市場から毎日直送された新鮮な食材を<br>目の前で揚げる、一口サイズの天ぷらをどうぞ",
+  "c.hours":"営業時間","c.lo":"ラストオーダー","c.closed":"定休日","c.closed.v":"日・水・市場休業日",
+  "scroll":"SCROLL",
+  "m.lbl":"MENU","m.ttl":"メニュー",
+  "t.don":"天丼セット","t.tei":"定食","t.add":"追加・単品",
+  "d1.n":"特選天はな海鮮丼セット","d1.s":"本店限定",
+  "d1.d":"大海老天2本が主役！魚介・野菜の天ぷら＋ボタンエビなど新鮮な刺身がたっぷり。手作り豆腐・釜揚げしらす付き。",
+  "d2.n":"大海老天丼セット（天ぷら9点）",
+  "d2.d":"大海老天2尾・舞茸・さつまいも・かぼちゃ・なす・玉ねぎ・ピーマン・こんにゃく。手作り豆腐・釜揚げしらす付き。",
+  "d2.p2":"刺身付 ¥1,880",
+  "d3.n":"幸おとこ丼セット","d3.d":"ボリュームたっぷりの男前天丼。手作り豆腐・釜揚げしらす付き。",
+  "d4.n":"幸むすめセット（天ぷら10点）",
+  "d4.d":"少量多品目で色々な味が楽しめる女性に人気のセット。手作り豆腐・釜揚げしらす付き。",
+  "d4.p2":"刺身付 ¥1,480",
+  "don.note":"※ すべてのセットに手作り豆腐・釜揚げしらすが付きます。刺身の盛り合わせは+¥500で追加可能です。",
+  "tg.lim":"本店限定","tg.rec":"おすすめ","tg.add":"刺身追加+¥500可",
+  "t1.n":"天ぷら定食","t1.d":"旬の食材を使った天ぷらの定食。ご飯・みそ汁・小鉢付き。季節によって天ぷらの内容が変わります。","t1.p":"要確認",
+  "t2.n":"海鮮天ぷら定食","t2.d":"木津市場直送の新鮮な海鮮を使った天ぷら定食。ご飯・みそ汁・小鉢付き。","t2.p":"要確認",
+  "tei.note":"※ 定食の詳細・価格は店頭またはスタッフへお問い合わせください。季節によって内容が変わります。",
+  "a1.n":"刺身盛り合わせ（追加）","a1.d":"サーモン・まぐろ・かんぱちなど木津市場直送の新鮮な刺身。どのセットにも追加可。",
+  "a2.n":"天ぷら単品","a2.d":"お好みの天ぷらを単品で追加できます。内容は季節・仕入れにより異なります。スタッフへご確認ください。","a2.p":"時価",
+  "h.lbl":"HOW TO EAT","h.ttl":"天ぷらの美味しい食べ方",
+  "h1.t":"まずそのままで","h1.d":"揚げたて一口目は何もつけずにどうぞ。木津市場直送食材の旨みを最初にそのままお楽しみください。",
+  "h2.t":"天つゆで","h2.d":"だし香る天つゆにさっとくぐらせて。大根おろしを合わせると、さっぱりと食べられます。",
+  "h3.t":"塩・レモンで","h3.d":"海老・魚介の天ぷらには塩とレモンが相性抜群。素材の甘みがぐっと引き立ちます。",
+  "h4.t":"丼タレで","h4.d":"天丼セットのご飯の上にのせてタレをかけると、ご飯との相性も抜群。〆まで美味しくどうぞ。",
+  "cd.lbl":"CONDIMENTS & SEASONING","cd.ttl":"調味料・薬味ガイド",
+  "c1.n":"天つゆ","c1.t":"天ぷらの定番。出汁の旨みが天ぷらの味を引き立てます。大根おろしと一緒にどうぞ。",
+  "c2.n":"大根おろし","c2.t":"天つゆに添えて。消化を助け、さっぱりと食べさせてくれます。",
+  "c3.n":"塩","c3.t":"海老・魚・野菜に少量ふるだけで、素材の旨みが際立ちます。",
+  "c4.n":"レモン","c4.t":"海鮮系の天ぷらに数滴。爽やかな酸味がアクセントに。",
+  "c5.n":"抹茶塩","c5.t":"野菜の天ぷらとの相性が抜群。ほのかな苦みが甘みを引き立てます。",
+  "c6.n":"お茶","c6.t":"揚げ物の合間に。口の中をリセットして、次の一品をより美味しく。",
+  "qr.lbl":"QR CODE MENU","qr.ttl":"デジタルメニュー","qr.soon":"COMING SOON",
+  "qr.box.t":"デジタルメニュー 準備中",
+  "qr.box.d":"QRコードメニューは近日公開予定です。現在はスタッフへお声がけいただくか、店頭メニューをご覧ください。",
+  "qr.note":"▸ 本日の仕入れ・メニューはスタッフへ",
+  "i.lbl":"STORE INFO","i.ttl":"店舗情報",
+  "i.addr.l":"住所","i.addr.v":"〒556-0012<br>大阪府大阪市浪速区敷津東2丁目2-8<br>大阪木津地方卸売市場内",
+  "i.hours.l":"営業時間","i.lo":"LO 12:30",
+  "i.closed.l":"定休日","i.closed.v":"日曜日・水曜日<br>その他木津市場休業日",
+  "i.tel.l":"電話","i.nores":"※ 予約不可",
+  "i.pay.l":"お支払い","i.pay.v":"クレジットカード ✓<br>QRコード決済 ✓<br>電子マネー ✓",
+  "i.acc.l":"アクセス","i.acc.v":"大阪メトロ四つ橋線<br>大国町駅より徒歩3分",
+  "al.t":"アレルギー情報 / Allergen Info",
+  "al.d":"アレルギーをお持ちのお客様は、ご注文前にスタッフへお申し付けください。<br>Please inform our staff of any allergies before ordering."
+},
+en:{
+  "hero.sub":"Fresh from Osaka Kizu Market — Happiness, freshly fried","hero.en":"TENHANA",
+  "hero.tag":"Enjoy bite-sized tempura made with fresh ingredients<br>delivered daily from Osaka Kizu Market, fried right before your eyes.",
+  "c.hours":"Hours","c.lo":"Last Order","c.closed":"Closed","c.closed.v":"Sun · Wed · Market holidays",
+  "scroll":"SCROLL",
+  "m.lbl":"MENU","m.ttl":"Our Menu",
+  "t.don":"Tendon Sets","t.tei":"Set Meals","t.add":"Add-ons",
+  "d1.n":"Special Tenhana Kaisendon Set","d1.s":"Main Store Only",
+  "d1.d":"Two jumbo prawn tempura take the spotlight, plus assorted seafood & vegetable tempura, fresh sashimi including botan shrimp. Served with handmade tofu & baby whitebait.",
+  "d2.n":"Jumbo Prawn Tendon Set (9-piece tempura)",
+  "d2.d":"2 jumbo prawns, maitake mushroom, sweet potato, pumpkin, eggplant, onion, green pepper & konjac. Served with handmade tofu & baby whitebait.",
+  "d2.p2":"With sashimi ¥1,880",
+  "d3.n":"Sachiiotoko Donburi Set","d3.d":"A hearty, generous tempura bowl. Served with handmade tofu & baby whitebait.",
+  "d4.n":"Sachimusume Set (10-piece tempura)",
+  "d4.d":"A variety-rich set popular with those who love sampling many flavours. Served with handmade tofu & baby whitebait.",
+  "d4.p2":"With sashimi ¥1,480",
+  "don.note":"※ All sets include handmade tofu & baby whitebait. Sashimi platter can be added for +¥500.",
+  "tg.lim":"Store Exclusive","tg.rec":"Recommended","tg.add":"Add sashimi +¥500",
+  "t1.n":"Tempura Set Meal","t1.d":"Seasonal tempura with rice, miso soup & side dish. Contents vary by season.","t1.p":"Ask staff",
+  "t2.n":"Seafood Tempura Set Meal","t2.d":"Fresh seafood tempura direct from Kizu Market, with rice, miso soup & side.","t2.p":"Ask staff",
+  "tei.note":"※ Please ask our staff for details and pricing. Menu varies with the season.",
+  "a1.n":"Sashimi Platter (add-on)","a1.d":"Fresh salmon, tuna, yellowtail and more, direct from Kizu Market. Can be added to any set.",
+  "a2.n":"Tempura (single piece)","a2.d":"Add individual tempura pieces to your order. Selection varies by season and daily catch — ask staff.","a2.p":"Market price",
+  "h.lbl":"HOW TO EAT","h.ttl":"How to Enjoy Tempura",
+  "h1.t":"Plain first","h1.d":"Take your first bite without any sauce. Savour the pure flavour of fresh Kizu Market ingredients as the chef intended.",
+  "h2.t":"With tentsuyu","h2.d":"Dip lightly in the dashi-rich tentsuyu. Add grated daikon for a clean, refreshing finish.",
+  "h3.t":"Salt & lemon","h3.d":"Salt and lemon are perfect partners for prawn and seafood tempura — they bring out the natural sweetness.",
+  "h4.t":"Over rice with sauce","h4.d":"Layer tempura over rice and drizzle with tendon sauce. A satisfying combination right to the last bite.",
+  "cd.lbl":"CONDIMENTS & SEASONING","cd.ttl":"Seasoning Guide",
+  "c1.n":"Tentsuyu","c1.t":"The classic dipping sauce. Rich dashi umami elevates every piece. Wonderful with grated daikon.",
+  "c2.n":"Grated daikon","c2.t":"Add to tentsuyu. Aids digestion and keeps each bite light and refreshing.",
+  "c3.n":"Salt","c3.t":"A small pinch on prawns, fish or vegetables draws out their natural umami beautifully.",
+  "c4.n":"Lemon","c4.t":"A few drops on seafood tempura adds a bright, zesty lift.",
+  "c5.n":"Matcha salt","c5.t":"Wonderful with vegetable tempura. The subtle bitterness highlights the sweetness.",
+  "c6.n":"Green tea","c6.t":"Sip between pieces to cleanse your palate and enjoy each bite as if it were the first.",
+  "qr.lbl":"QR CODE MENU","qr.ttl":"Digital Menu","qr.soon":"COMING SOON",
+  "qr.box.t":"Digital Menu — Coming Soon",
+  "qr.box.d":"Our QR code menu is coming soon. In the meantime, please ask our staff or view the menu at the counter.",
+  "qr.note":"▸ Ask staff for today's specials & catch",
+  "i.lbl":"STORE INFO","i.ttl":"Store Information",
+  "i.addr.l":"Address","i.addr.v":"2-2-8 Shikitsu Higashi, Naniwa-ku,<br>Osaka 556-0012<br>Inside Osaka Kizu Wholesale Market",
+  "i.hours.l":"Hours","i.lo":"Last Order 12:30",
+  "i.closed.l":"Closed","i.closed.v":"Sundays · Wednesdays<br>& Kizu Market holidays",
+  "i.tel.l":"Phone","i.nores":"※ Walk-in only, no reservations",
+  "i.pay.l":"Payment","i.pay.v":"Credit Cards ✓<br>QR Payment ✓<br>IC / e-Money ✓",
+  "i.acc.l":"Access","i.acc.v":"Osaka Metro Yotsubashi Line<br>3 min walk from Daikokucho Stn.",
+  "al.t":"Allergen Info",
+  "al.d":"Please inform our staff of any food allergies before ordering.<br>We will do our best to accommodate you."
+},
+ko:{
+  "hero.sub":"오사카 키즈 시장 직송 — 갓 튀긴 행복","hero.en":"TENHANA",
+  "hero.tag":"오사카 키즈 시장에서 매일 직송된 신선한 식재료를<br>눈앞에서 튀겨내는 한 입 사이즈 튀김을 즐겨보세요",
+  "c.hours":"영업 시간","c.lo":"라스트 오더","c.closed":"정기 휴일","c.closed.v":"일·수·시장 휴업일",
+  "scroll":"스크롤","m.lbl":"메뉴","m.ttl":"메뉴",
+  "t.don":"튀김덮밥 세트","t.tei":"정식","t.add":"추가·단품",
+  "d1.n":"특선 텐하나 해산물 덮밥 세트","d1.s":"본점 한정",
+  "d1.d":"큰 새우 튀김 2개가 주인공! 해산물·채소 튀김과 보탄새우 등 신선한 회가 풍성하게. 수제 두부·가마아게 시라스 포함.",
+  "d2.n":"큰 새우 튀김덮밥 세트 (9점 튀김)",
+  "d2.d":"큰 새우 2마리·잎새버섯·고구마·단호박·가지·양파·피망·곤약. 수제 두부·가마아게 시라스 포함.",
+  "d2.p2":"회 포함 ¥1,880",
+  "d3.n":"사치오토코 덮밥 세트","d3.d":"푸짐한 볼륨의 튀김덮밥. 수제 두부·가마아게 시라스 포함.",
+  "d4.n":"사치무스메 세트 (10점 튀김)",
+  "d4.d":"다양한 맛을 즐길 수 있는 여성에게 인기인 세트. 수제 두부·가마아게 시라스 포함.",
+  "d4.p2":"회 포함 ¥1,480",
+  "don.note":"※ 모든 세트에 수제 두부·가마아게 시라스가 포함됩니다. 회 모둠은 +¥500으로 추가 가능합니다.",
+  "tg.lim":"본점 한정","tg.rec":"추천","tg.add":"회 추가 +¥500 가능",
+  "t1.n":"튀김 정식","t1.d":"제철 식재료를 사용한 튀김 정식. 밥·된장국·반찬 포함. 계절에 따라 내용이 달라집니다.","t1.p":"문의",
+  "t2.n":"해산물 튀김 정식","t2.d":"키즈 시장 직송 신선 해산물 튀김 정식. 밥·된장국·반찬 포함.","t2.p":"문의",
+  "tei.note":"※ 정식의 상세 내용 및 가격은 직원에게 문의해 주세요.",
+  "a1.n":"회 모둠 (추가)","a1.d":"연어·참치·방어 등 키즈 시장 직송 신선한 회. 어떤 세트에도 추가 가능.",
+  "a2.n":"튀김 단품","a2.d":"원하는 튀김을 단품으로 추가할 수 있습니다. 내용은 계절·입하에 따라 다릅니다.","a2.p":"시가",
+  "h.lbl":"먹는 방법","h.ttl":"튀김 맛있게 먹는 법",
+  "h1.t":"먼저 그대로","h1.d":"첫 한 입은 아무것도 찍지 말고 드세요. 키즈 시장 직송 식재료 본연의 맛을 먼저 느껴보세요.",
+  "h2.t":"텐쓰유에 찍어","h2.d":"출汁 향기로운 텐쓰유에 가볍게 찍어서. 무즙을 곁들이면 산뜻하게 드실 수 있습니다.",
+  "h3.t":"소금·레몬으로","h3.d":"새우·해산물 튀김에는 소금과 레몬이 최고. 식재료의 단맛이 살아납니다.",
+  "h4.t":"덮밥 타레로","h4.d":"밥 위에 튀김을 얹고 타레를 뿌리면 밥과의 궁합도 최고. 마지막까지 맛있게 드세요.",
+  "cd.lbl":"양념 안내","cd.ttl":"양념·약미 가이드",
+  "c1.n":"텐쓰유","c1.t":"튀김의 정석 소스. 출汁 감칠맛이 튀김을 돋보이게 합니다. 무즙과 함께.",
+  "c2.n":"무즙","c2.t":"텐쓰유에 곁들여서. 소화를 돕고 산뜻하게 먹게 해줍니다.",
+  "c3.n":"소금","c3.t":"새우·생선·채소에 조금만 뿌려도 식재료의 감칠맛이 살아납니다.",
+  "c4.n":"레몬","c4.t":"해산물 튀김에 몇 방울. 상큼한 산미가 악센트가 됩니다.",
+  "c5.n":"말차 소금","c5.t":"채소 튀김과 잘 어울립니다. 은은한 쓴맛이 단맛을 끌어올립니다.",
+  "c6.n":"녹차","c6.t":"튀김 사이사이에. 입 안을 리셋해 다음 한 입을 더 맛있게.",
+  "qr.lbl":"메뉴 QR코드","qr.ttl":"디지털 메뉴","qr.soon":"준비 중",
+  "qr.box.t":"디지털 메뉴 — 준비 중",
+  "qr.box.d":"QR코드 메뉴는 곧 공개 예정입니다. 현재는 직원에게 문의하시거나 매장 메뉴를 확인해 주세요.",
+  "qr.note":"▸ 오늘의 메뉴·입하 정보는 직원에게",
+  "i.lbl":"매장 정보","i.ttl":"매장 정보",
+  "i.addr.l":"주소","i.addr.v":"〒556-0012<br>오사카시 나니와구 시키츠히가시 2-2-8<br>오사카 키즈 지방 도매 시장 내",
+  "i.hours.l":"영업 시간","i.lo":"라스트 오더 12:30",
+  "i.closed.l":"정기 휴일","i.closed.v":"일요일·수요일<br>기타 키즈 시장 휴업일",
+  "i.tel.l":"전화","i.nores":"※ 예약 불가",
+  "i.pay.l":"결제 방법","i.pay.v":"신용카드 ✓<br>QR코드 결제 ✓<br>전자화폐 ✓",
+  "i.acc.l":"오시는 길","i.acc.v":"오사카 메트로 요쓰바시선<br>다이코쿠초역에서 도보 3분",
+  "al.t":"알레르기 정보 / Allergen Info",
+  "al.d":"알레르기가 있으신 분은 주문 전에 직원에게 말씀해 주세요.<br>Please inform our staff of any allergies before ordering."
+},
+zh:{
+  "hero.sub":"大阪木津市场直送 — 现炸的幸福","hero.en":"TENHANA",
+  "hero.tag":"使用每日从大阪木津市场直送的新鲜食材<br>在您眼前现炸，享受一口大小的天妇罗",
+  "c.hours":"营业时间","c.lo":"最后点餐","c.closed":"休息日","c.closed.v":"周日·周三·市场休息日",
+  "scroll":"向下滑动","m.lbl":"菜单","m.ttl":"菜单",
+  "t.don":"天妇罗盖饭套餐","t.tei":"定食","t.add":"追加·单品",
+  "d1.n":"特选天花海鲜盖饭套餐","d1.s":"本店限定",
+  "d1.d":"以2条大虾天妇罗为主角，加上海鲜·蔬菜天妇罗及牡丹虾等新鲜刺身。附手工豆腐·釜扬吻仔鱼。",
+  "d2.n":"大虾天妇罗盖饭套餐（9件天妇罗）",
+  "d2.d":"2条大虾、舞茸、红薯、南瓜、茄子、洋葱、青椒、蒟蒻。附手工豆腐·釜扬吻仔鱼。",
+  "d2.p2":"含刺身 ¥1,880",
+  "d3.n":"幸男盖饭套餐","d3.d":"分量十足的豪迈天妇罗盖饭。附手工豆腐·釜扬吻仔鱼。",
+  "d4.n":"幸女套餐（10件天妇罗）",
+  "d4.d":"少量多品、品种丰富，深受女性喜爱的套餐。附手工豆腐·釜扬吻仔鱼。",
+  "d4.p2":"含刺身 ¥1,480",
+  "don.note":"※ 所有套餐均附手工豆腐·釜扬吻仔鱼。刺身拼盘可追加+¥500。",
+  "tg.lim":"本店限定","tg.rec":"推荐","tg.add":"可追加刺身+¥500",
+  "t1.n":"天妇罗定食","t1.d":"使用当季食材的天妇罗定食。附米饭·味噌汤·小菜。内容随季节变化。","t1.p":"请询问店员",
+  "t2.n":"海鲜天妇罗定食","t2.d":"使用木津市场直送新鲜海鲜的天妇罗定食。附米饭·味噌汤·小菜。","t2.p":"请询问店员",
+  "tei.note":"※ 定食详情及价格请向店员咨询。内容随季节而变。",
+  "a1.n":"刺身拼盘（追加）","a1.d":"三文鱼·金枪鱼·鰤鱼等木津市场直送新鲜刺身。可追加至任意套餐。",
+  "a2.n":"天妇罗单品","a2.d":"可单点喜欢的天妇罗。内容随季节·进货而异，请向店员确认。","a2.p":"时价",
+  "h.lbl":"用餐指南","h.ttl":"天妇罗的美味吃法",
+  "h1.t":"先原味品尝","h1.d":"第一口请不沾任何酱料，直接感受木津市场直送食材的本味。",
+  "h2.t":"沾天汁","h2.d":"轻轻沾一下高汤香浓的天汁，搭配萝卜泥可以吃得更清爽。",
+  "h3.t":"搭配盐与柠檬","h3.d":"盐与柠檬和虾·海鲜天妇罗绝配，能更好地衬托食材的甜味。",
+  "h4.t":"盖饭酱汁搭配","h4.d":"将天妇罗放在米饭上，淋上酱汁，与米饭搭配绝妙。尽情享用到最后。",
+  "cd.lbl":"调味料指南","cd.ttl":"调味料·香辛料指南",
+  "c1.n":"天汁","c1.t":"天妇罗的经典蘸酱。高汤的鲜味将天妇罗的美味发挥到极致，搭配萝卜泥享用。",
+  "c2.n":"萝卜泥","c2.t":"与天汁搭配使用。帮助消化，吃起来清爽不腻。",
+  "c3.n":"盐","c3.t":"在虾·鱼·蔬菜上撒少量，食材的鲜味立刻凸显。",
+  "c4.n":"柠檬","c4.t":"在海鲜天妇罗上滴几滴，清爽的酸味恰到好处。",
+  "c5.n":"抹茶盐","c5.t":"与蔬菜天妇罗绝配，微微的苦味将甜味衬托得恰如其分。",
+  "c6.n":"绿茶","c6.t":"在天妇罗之间小口品茗，重置口腔，让下一口更美味。",
+  "qr.lbl":"菜单二维码","qr.ttl":"数字菜单","qr.soon":"即将上线",
+  "qr.box.t":"数字菜单 — 即将上线",
+  "qr.box.d":"二维码菜单即将推出。目前请向店员咨询，或查看店内菜单。",
+  "qr.note":"▸ 今日菜单·进货信息请向店员咨询",
+  "i.lbl":"店铺信息","i.ttl":"店铺信息",
+  "i.addr.l":"地址","i.addr.v":"〒556-0012<br>大阪市浪速区敷津東2-2-8<br>大阪木津地方批发市场内",
+  "i.hours.l":"营业时间","i.lo":"最后点餐 12:30",
+  "i.closed.l":"休息日","i.closed.v":"周日·周三<br>及木津市场休息日",
+  "i.tel.l":"电话","i.nores":"※ 不接受预约",
+  "i.pay.l":"支付方式","i.pay.v":"信用卡 ✓<br>二维码支付 ✓<br>电子货币 ✓",
+  "i.acc.l":"交通","i.acc.v":"大阪地铁四つ桥线<br>大国町站步行3分钟",
+  "al.t":"过敏原信息 / Allergen Info",
+  "al.d":"如有食物过敏，请在点餐前告知店员。<br>Please inform our staff of any allergies before ordering."
+}};
+
+let lang='ja';
+function setLang(l){
+  lang=l;document.documentElement.lang=l;document.body.className='lang-'+l;
+  document.querySelectorAll('.lang-btn').forEach(b=>{
+    b.classList.toggle('on',b.textContent.trim()==={ja:'日本語',en:'EN',ko:'한국어',zh:'中文'}[l]);
+  });
+  const t=T[l];
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const k=el.getAttribute('data-i18n');
+    if(t&&t[k]!==undefined)el.innerHTML=t[k];
+  });
+}
+function tab(id){
+  document.querySelectorAll('.tb').forEach((b,i)=>{
+    b.classList.toggle('on',['don','tei','add'][i]===id);
+  });
+  document.querySelectorAll('.tp').forEach(p=>{
+    p.classList.toggle('on',p.id==='tp-'+id);
+  });
+}
+const obs=new IntersectionObserver(es=>{
+  es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on');});
+},{threshold:.1,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.rv').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
